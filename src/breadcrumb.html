@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breadcrumb 面包屑导航组件 - 演示</title>
+  <link rel="stylesheet" href="breadcrumb.css">
+</head>
+<body>
+
+  <h1>Breadcrumb 面包屑导航组件</h1>
+  <p>纯 CSS 实现，无需任何 JavaScript。</p>
+
+  <!-- 默认斜杠分隔符 -->
+  <div class="demo-section">
+    <h2>默认分隔符（斜杠 /）</h2>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">首页</a></li>
+        <li class="breadcrumb-item"><a href="#">产品</a></li>
+        <li class="breadcrumb-item"><a href="#">电子产品</a></li>
+        <li class="breadcrumb-item active" aria-current="page">手机</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- 箭头分隔符 -->
+  <div class="demo-section">
+    <h2>箭头分隔符（›）</h2>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb--arrow">
+        <li class="breadcrumb-item"><a href="#">首页</a></li>
+        <li class="breadcrumb-item"><a href="#">文档</a></li>
+        <li class="breadcrumb-item"><a href="#">API 参考</a></li>
+        <li class="breadcrumb-item active" aria-current="page">认证</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- 双箭头分隔符 -->
+  <div class="demo-section">
+    <h2>双箭头分隔符（»）</h2>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb--chevron">
+        <li class="breadcrumb-item"><a href="#">首页</a></li>
+        <li class="breadcrumb-item"><a href="#">博客</a></li>
+        <li class="breadcrumb-item"><a href="#">技术</a></li>
+        <li class="breadcrumb-item active" aria-current="page">CSS 技巧</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- 圆点分隔符 -->
+  <div class="demo-section">
+    <h2>圆点分隔符（•）</h2>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb--dot">
+        <li class="breadcrumb-item"><a href="#">首页</a></li>
+        <li class="breadcrumb-item"><a href="#">关于我们</a></li>
+        <li class="breadcrumb-item active" aria-current="page">团队</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- 管道分隔符 -->
+  <div class="demo-section">
+    <h2>管道分隔符（|）</h2>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb--pipe">
+        <li class="breadcrumb-item"><a href="#">首页</a></li>
+        <li class="breadcrumb-item"><a href="#">设置</a></li>
+        <li class="breadcrumb-item"><a href="#">账户</a></li>
+        <li class="breadcrumb-item active" aria-current="page">安全</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- 当前页高亮 -->
+  <div class="demo-section">
+    <h2>当前页高亮</h2>
+    <p class="demo-label">最后一项添加 <code>.active</code> 类即可高亮，并配合 <code>aria-current="page"</code> 增强可访问性。</p>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">仪表盘</a></li>
+        <li class="breadcrumb-item"><a href="#">项目管理</a></li>
+        <li class="breadcrumb-item"><a href="#">前端重构</a></li>
+        <li class="breadcrumb-item active" aria-current="page">任务详情</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- 响应式省略 -->
+  <div class="demo-section">
+    <h2>响应式省略</h2>
+    <p class="demo-label">在窄屏（≤600px）下，中间带有 <code>.breadcrumb-item--ellipsis</code> 类的项目会自动截断并显示省略号。缩小浏览器窗口试试效果。</p>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">首页</a></li>
+        <li class="breadcrumb-item breadcrumb-item--ellipsis"><a href="#">非常长的分类名称</a></li>
+        <li class="breadcrumb-item breadcrumb-item--ellipsis"><a href="#">另一个很长的子分类</a></li>
+        <li class="breadcrumb-item active" aria-current="page">当前页面</li>
+      </ol>
+    </nav>
+  </div>
+
+</body>
+</html>
