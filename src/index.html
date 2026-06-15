@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>.breadcrumb 面包屑导航 — 使用文档</title>
+
+  <!-- 引入组件样式 -->
+  <link rel="stylesheet" href="breadcrumb.css" />
+
+  <!-- 仅用于本文档页面的排版样式，与组件无关 -->
+  <style>
+    :root {
+      --doc-fg: #1f2933;
+      --doc-muted: #5b6470;
+      --doc-border: #e4e7eb;
+      --doc-bg-soft: #f7f9fc;
+      --doc-accent: #1a73e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--doc-fg);
+      line-height: 1.65;
+      background: #fff;
+    }
+    .doc {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+    header.doc-header {
+      border-bottom: 1px solid var(--doc-border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    header.doc-header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2rem;
+    }
+    header.doc-header p {
+      margin: 0;
+      color: var(--doc-muted);
+    }
+    h2 {
+      margin-top: 2.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--doc-border);
+      font-size: 1.35rem;
+    }
+    h3 { margin-top: 1.75rem; font-size: 1.05rem; }
+    p { margin: 0.75rem 0; }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.875em;
+      background: var(--doc-bg-soft);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+    pre {
+      background: #0f1722;
+      color: #e6edf3;
+      padding: 1rem 1.1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    .demo {
+      border: 1px solid var(--doc-border);
+      background: var(--doc-bg-soft);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .demo + pre { margin-top: 0.5rem; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; align-items: baseline; }
+    .demo-row .demo-label {
+      min-width: 96px;
+      color: var(--doc-muted);
+      font-size: 0.8rem;
+      font-family: "SFMono-Regular", Consolas, monospace;
+    }
+    .note {
+      border-left: 3px solid var(--doc-accent);
+      background: #eef4fe;
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--doc-border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--doc-bg-soft); font-weight: 600; }
+    td code { white-space: nowrap; }
+    .toc { background: var(--doc-bg-soft); border: 1px solid var(--doc-border); border-radius: 8px; padding: 1rem 1.25rem; }
+    .toc ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    .toc a { color: var(--doc-accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="doc">
+
+    <header class="doc-header">
+      <h1><code>.breadcrumb</code> 面包屑导航</h1>
+      <p>一个零依赖的纯 CSS 面包屑组件。无需 JavaScript，引入 <code>breadcrumb.css</code> 即可使用。</p>
+    </header>
+
+    <nav class="toc" aria-label="目录">
+      <strong>目录</strong>
+      <ul>
+        <li><a href="#intro">简介</a></li>
+        <li><a href="#start">快速开始</a></li>
+        <li><a href="#separator">分隔符样式</a></li>
+        <li><a href="#current">当前页高亮</a></li>
+        <li><a href="#responsive">响应式省略</a></li>
+        <li><a href="#api">API 参考</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============================ 简介 ============================ -->
+    <section id="intro">
+      <h2>简介</h2>
+      <p>
+        面包屑（breadcrumb）用于展示用户在站点层级结构中的当前位置。本组件遵循语义化标记：
+        外层用 <code>&lt;nav&gt;</code> 包裹一个 <code>&lt;ol&gt;</code> 有序列表，每个层级是一个 <code>&lt;li&gt;</code>。
+      </p>
+      <p>引入方式：</p>
+      <pre><code>&lt;link rel="stylesheet" href="breadcrumb.css" /&gt;</code></pre>
+    </section>
+
+    <!-- ============================ 快速开始 ============================ -->
+    <section id="start">
+      <h2>快速开始</h2>
+      <p>最基础的用法：首页 → 中间层级 → 当前页。最后一项使用 <code>&lt;span&gt;</code> 表示当前页（不可点击）。</p>
+
+      <div class="demo">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">产品中心</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">运动鞋</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">跑步鞋</span></li>
+          </ol>
+        </nav>
+      </div>
+
+      <pre><code>&lt;nav class="breadcrumb" aria-label="面包屑导航"&gt;
+  &lt;ol class="breadcrumb__list"&gt;
+    &lt;li class="breadcrumb__item"&gt;&lt;a class="breadcrumb__link" href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb__item"&gt;&lt;a class="breadcrumb__link" href="#"&gt;产品中心&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb__item"&gt;&lt;a class="breadcrumb__link" href="#"&gt;运动鞋&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb__item"&gt;
+      &lt;span class="breadcrumb__current" aria-current="page"&gt;跑步鞋&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+    </section>
+
+    <!-- ============================ 分隔符样式 ============================ -->
+    <section id="separator">
+      <h2>分隔符样式</h2>
+      <p>
+        分隔符通过相邻兄弟选择器自动插入到“除第一项外”的每一项前，无需在标记中手写分隔字符。
+        切换样式有两种方式：<strong>预设修饰类</strong> 或 <strong>覆盖 CSS 变量</strong>。
+      </p>
+
+      <h3>方式一：预设修饰类</h3>
+      <p>在 <code>.breadcrumb</code> 上追加修饰类即可：</p>
+
+      <div class="demo">
+        <div class="demo-row">
+          <span class="demo-label">slash（默认）</span>
+          <nav class="breadcrumb breadcrumb--slash" aria-label="示例">
+            <ol class="breadcrumb__list">
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">分类</a></li>
+              <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">详情</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">chevron ›</span>
+          <nav class="breadcrumb breadcrumb--chevron" aria-label="示例">
+            <ol class="breadcrumb__list">
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">分类</a></li>
+              <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">详情</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">arrow →</span>
+          <nav class="breadcrumb breadcrumb--arrow" aria-label="示例">
+            <ol class="breadcrumb__list">
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">分类</a></li>
+              <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">详情</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">dot •</span>
+          <nav class="breadcrumb breadcrumb--dot" aria-label="示例">
+            <ol class="breadcrumb__list">
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">分类</a></li>
+              <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">详情</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">gt &gt;</span>
+          <nav class="breadcrumb breadcrumb--gt" aria-label="示例">
+            <ol class="breadcrumb__list">
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+              <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">分类</a></li>
+              <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">详情</span></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <pre><code>&lt;nav class="breadcrumb breadcrumb--chevron"&gt; ... &lt;/nav&gt;</code></pre>
+
+      <h3>方式二：覆盖 CSS 变量</h3>
+      <p>
+        想要任意自定义字符（含 Emoji），直接覆盖 <code>--breadcrumb-separator</code> 即可。
+        值必须是带引号的字符串：
+      </p>
+      <pre><code>/* 全局或局部覆盖 */
+.breadcrumb {
+  --breadcrumb-separator: "»";          /* 或 "·" "→" "🍞" 等 */
+  --breadcrumb-separator-color: #ff9800;/* 顺便改分隔符颜色 */
+}</code></pre>
+      <div class="note">
+        分隔符仅由 CSS 生成，属于纯装饰内容，已设置 <code>user-select: none</code>，
+        复制面包屑文本时不会把分隔符一起选中。
+      </div>
+    </section>
+
+    <!-- ============================ 当前页高亮 ============================ -->
+    <section id="current">
+      <h2>当前页高亮</h2>
+      <p>
+        最后一级代表“当前所在页”，应当与可点击的祖先链接在视觉上区分开。本组件提供两种写法，
+        二者样式一致，<strong>推荐同时使用</strong>以兼顾视觉与可访问性：
+      </p>
+      <ul>
+        <li>语义层面：在元素上加 <code>aria-current="page"</code>，屏幕阅读器会朗读为“当前页”。</li>
+        <li>样式层面：使用 <code>.breadcrumb__current</code> 类（加粗、深色、鼠标默认指针）。</li>
+      </ul>
+      <p>由于当前页不可跳转，建议用 <code>&lt;span&gt;</code> 而非 <code>&lt;a&gt;</code>。</p>
+
+      <div class="demo">
+        <nav class="breadcrumb breadcrumb--chevron" aria-label="面包屑导航">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">帮助中心</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">账户与安全</span></li>
+          </ol>
+        </nav>
+      </div>
+
+      <pre><code>&lt;li class="breadcrumb__item"&gt;
+  &lt;span class="breadcrumb__current" aria-current="page"&gt;账户与安全&lt;/span&gt;
+&lt;/li&gt;</code></pre>
+
+      <div class="note">
+        当前页颜色与粗细可通过变量 <code>--breadcrumb-current-color</code> 调整。
+      </div>
+    </section>
+
+    <!-- ============================ 响应式省略 ============================ -->
+    <section id="responsive">
+      <h2>响应式省略</h2>
+      <p>
+        在窄屏（视口宽度 ≤ 480px）下，组件会自动折叠中间层级，仅保留<strong>首页</strong>与<strong>当前页</strong>，
+        中间用一个省略号 <code>…</code> 占位，提示“此处还有若干被收起的层级”。这一切由 CSS 媒体查询完成，无需脚本。
+      </p>
+      <p>启用方式：给需要在窄屏折叠的中间项加 <code>breadcrumb__collapsible</code>，
+        并在首项之后放一个 <code>breadcrumb__ellipsis</code> 占位项（宽屏自动隐藏）。</p>
+
+      <div class="demo">
+        <nav class="breadcrumb breadcrumb--chevron" aria-label="面包屑导航">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">首页</a></li>
+            <li class="breadcrumb__item breadcrumb__ellipsis" aria-hidden="true">…</li>
+            <li class="breadcrumb__item breadcrumb__collapsible"><a class="breadcrumb__link" href="#">产品中心</a></li>
+            <li class="breadcrumb__item breadcrumb__collapsible"><a class="breadcrumb__link" href="#">运动鞋</a></li>
+            <li class="breadcrumb__item breadcrumb__collapsible"><a class="breadcrumb__link" href="#">男款</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">跑步鞋</span></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="note">
+        体验效果：将浏览器窗口宽度缩小到 <strong>480px 以下</strong>，
+        上方示例会从“首页 › 产品中心 › 运动鞋 › 男款 › 跑步鞋”收起为“首页 › … › 跑步鞋”。
+      </div>
+
+      <pre><code>&lt;nav class="breadcrumb breadcrumb--chevron" aria-label="面包屑导航"&gt;
+  &lt;ol class="breadcrumb__list"&gt;
+    &lt;li class="breadcrumb__item"&gt;&lt;a class="breadcrumb__link" href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+
+    &lt;!-- 占位省略号：宽屏隐藏，窄屏显示 --&gt;
+    &lt;li class="breadcrumb__item breadcrumb__ellipsis" aria-hidden="true"&gt;…&lt;/li&gt;
+
+    &lt;!-- 中间层级：窄屏折叠隐藏 --&gt;
+    &lt;li class="breadcrumb__item breadcrumb__collapsible"&gt;&lt;a class="breadcrumb__link" href="#"&gt;产品中心&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb__item breadcrumb__collapsible"&gt;&lt;a class="breadcrumb__link" href="#"&gt;运动鞋&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb__item breadcrumb__collapsible"&gt;&lt;a class="breadcrumb__link" href="#"&gt;男款&lt;/a&gt;&lt;/li&gt;
+
+    &lt;li class="breadcrumb__item"&gt;
+      &lt;span class="breadcrumb__current" aria-current="page"&gt;跑步鞋&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+
+      <div class="note">
+        自定义折叠断点：复制 <code>breadcrumb.css</code> 中的 <code>@media (max-width: 480px)</code>
+        媒体查询块，改成你期望的阈值即可。
+      </div>
+    </section>
+
+    <!-- ============================ API 参考 ============================ -->
+    <section id="api">
+      <h2>API 参考</h2>
+
+      <h3>类名</h3>
+      <table>
+        <thead>
+          <tr><th>类名</th><th>用于</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>.breadcrumb</code></td><td><code>&lt;nav&gt;</code></td><td>根容器，承载所有主题变量</td></tr>
+          <tr><td><code>.breadcrumb__list</code></td><td><code>&lt;ol&gt;</code></td><td>弹性布局的层级列表，可自动换行</td></tr>
+          <tr><td><code>.breadcrumb__item</code></td><td><code>&lt;li&gt;</code></td><td>单个层级；分隔符自动加在它前面</td></tr>
+          <tr><td><code>.breadcrumb__link</code></td><td><code>&lt;a&gt;</code></td><td>可点击的层级链接，含悬停/聚焦态</td></tr>
+          <tr><td><code>.breadcrumb__current</code></td><td><code>&lt;span&gt;</code></td><td>当前页文本，配合 <code>aria-current="page"</code></td></tr>
+          <tr><td><code>.breadcrumb__collapsible</code></td><td><code>&lt;li&gt;</code></td><td>窄屏下折叠隐藏的中间层级</td></tr>
+          <tr><td><code>.breadcrumb__ellipsis</code></td><td><code>&lt;li&gt;</code></td><td>折叠占位省略号，宽屏隐藏、窄屏显示</td></tr>
+        </tbody>
+      </table>
+
+      <h3>分隔符修饰类</h3>
+      <table>
+        <thead><tr><th>修饰类</th><th>分隔符</th></tr></thead>
+        <tbody>
+          <tr><td><code>.breadcrumb--slash</code></td><td>/（默认）</td></tr>
+          <tr><td><code>.breadcrumb--chevron</code></td><td>›</td></tr>
+          <tr><td><code>.breadcrumb--arrow</code></td><td>→</td></tr>
+          <tr><td><code>.breadcrumb--dot</code></td><td>•</td></tr>
+          <tr><td><code>.breadcrumb--gt</code></td><td>&gt;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>CSS 自定义属性（变量）</h3>
+      <table>
+        <thead><tr><th>变量</th><th>默认值</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>--breadcrumb-separator</code></td><td><code>"/"</code></td><td>分隔符字符（带引号）</td></tr>
+          <tr><td><code>--breadcrumb-gap</code></td><td><code>0.5rem</code></td><td>项与分隔符之间的间距</td></tr>
+          <tr><td><code>--breadcrumb-color</code></td><td><code>#5b6470</code></td><td>普通链接颜色</td></tr>
+          <tr><td><code>--breadcrumb-color-hover</code></td><td><code>#1a73e8</code></td><td>悬停 / 聚焦颜色</td></tr>
+          <tr><td><code>--breadcrumb-current-color</code></td><td><code>#1f2933</code></td><td>当前页文字颜色</td></tr>
+          <tr><td><code>--breadcrumb-separator-color</code></td><td><code>#aab2bd</code></td><td>分隔符颜色</td></tr>
+          <tr><td><code>--breadcrumb-font-size</code></td><td><code>0.9375rem</code></td><td>整体字号</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</body>
+</html>

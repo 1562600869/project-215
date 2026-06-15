@@ -1,0 +1,121 @@
+/* ==========================================================================
+   .breadcrumb — 纯 CSS 面包屑导航组件
+   --------------------------------------------------------------------------
+   特性:
+     1. 分隔符样式 —— 通过 CSS 自定义属性 --breadcrumb-separator 或修饰类切换
+     2. 当前页高亮 —— [aria-current="page"] / .breadcrumb__current
+     3. 响应式省略 —— 窄屏下折叠中间层级，仅保留首/尾并显示 …
+   依赖: 无（纯 CSS，无 JavaScript）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 容器与列表
+   使用 <nav> 包裹 <ol>，语义化表达"有序的层级路径"。
+   -------------------------------------------------------------------------- */
+.breadcrumb {
+  /* 可被外部覆盖的主题变量 */
+  --breadcrumb-separator: "/";                 /* 分隔符字符 */
+  --breadcrumb-gap: 0.5rem;                     /* 项与分隔符之间的间距 */
+  --breadcrumb-color: #5b6470;                  /* 普通链接颜色 */
+  --breadcrumb-color-hover: #1a73e8;            /* 悬停 / 聚焦颜色 */
+  --breadcrumb-current-color: #1f2933;          /* 当前页文字颜色 */
+  --breadcrumb-separator-color: #aab2bd;        /* 分隔符颜色 */
+  --breadcrumb-font-size: 0.9375rem;
+
+  font-size: var(--breadcrumb-font-size);
+  line-height: 1.4;
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;            /* 中等宽度下允许换行，不会撑破容器 */
+  align-items: center;
+  gap: var(--breadcrumb-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;          /* 去掉 <ol> 默认序号与缩进 */
+}
+
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--breadcrumb-gap);
+}
+
+/* --------------------------------------------------------------------------
+   2. 分隔符样式
+   通过相邻兄弟选择器，在"除第一项外"的每一项前插入分隔符。
+   注意: 使用 + 组合器可保证即便中间项被 display:none 隐藏，
+   其后一项仍会正确显示分隔符（响应式折叠时依赖此特性）。
+   -------------------------------------------------------------------------- */
+.breadcrumb__item + .breadcrumb__item::before {
+  content: var(--breadcrumb-separator);
+  color: var(--breadcrumb-separator-color);
+  user-select: none;         /* 复制文本时不选中分隔符 */
+}
+
+/* 预设分隔符修饰类 —— 直接覆盖自定义属性即可 */
+.breadcrumb--slash   { --breadcrumb-separator: "/"; }   /* 默认 */
+.breadcrumb--chevron { --breadcrumb-separator: "\203A"; } /* › */
+.breadcrumb--arrow   { --breadcrumb-separator: "\2192"; } /* → */
+.breadcrumb--dot     { --breadcrumb-separator: "\2022"; } /* • */
+.breadcrumb--gt      { --breadcrumb-separator: ">"; }
+
+/* --------------------------------------------------------------------------
+   3. 链接与当前页高亮
+   -------------------------------------------------------------------------- */
+.breadcrumb__link {
+  color: var(--breadcrumb-color);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.breadcrumb__link:hover {
+  color: var(--breadcrumb-color-hover);
+  text-decoration: underline;
+}
+
+/* 键盘可访问的聚焦态 */
+.breadcrumb__link:focus-visible {
+  outline: 2px solid var(--breadcrumb-color-hover);
+  outline-offset: 2px;
+}
+
+/* 当前页: 同时支持 ARIA 属性与修饰类。
+   推荐用 <span aria-current="page"> 而非 <a>，因为它不是可跳转链接。 */
+.breadcrumb__current,
+.breadcrumb [aria-current="page"] {
+  color: var(--breadcrumb-current-color);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: default;
+}
+
+.breadcrumb__current:hover,
+.breadcrumb [aria-current="page"]:hover {
+  color: var(--breadcrumb-current-color);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. 响应式省略（折叠中间层级）
+   桌面: 显示全部层级，省略号项隐藏。
+   窄屏: 隐藏带 .breadcrumb__collapsible 的中间项，显示 .breadcrumb__ellipsis，
+        最终呈现为 [首页] … [当前页]。
+   -------------------------------------------------------------------------- */
+.breadcrumb__ellipsis {
+  display: none;             /* 宽屏默认隐藏省略号 */
+  color: var(--breadcrumb-separator-color);
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .breadcrumb__collapsible {
+    display: none;           /* 折叠中间层级 */
+  }
+
+  .breadcrumb__ellipsis {
+    display: inline-flex;    /* 显示省略号，提示存在被折叠的层级 */
+  }
+}
